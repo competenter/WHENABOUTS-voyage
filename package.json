@@ -1,0 +1,51 @@
+{
+  "name": "whenabouts",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "npm run typecheck && vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc -p tsconfig.engine.json && tsc -p tsconfig.json",
+    "test": "vitest run",
+    "test:e2e": "playwright test",
+    "verify": "tsx scripts/verification/run.ts",
+    "verify:drift": "tsx scripts/verification/derivation.ts",
+    "verify:resets": "tsx scripts/verification/resets/run.ts",
+    "verify:plant": "tsx scripts/verification/plant.ts",
+    "verify:scenarios": "tsx scripts/verification/scenarios/run.ts",
+    "verify:explanations": "tsx scripts/verification/explanations/run.ts",
+    "bench": "tsx scripts/bench.ts",
+    "bench:explanations": "tsx scripts/bench-explanations.ts",
+    "bench:explanations:ui": "tsx scripts/explanation-render-bench.ts",
+    "bench:clocks": "tsx scripts/bench-clocks.ts",
+    "bench:drift": "tsx scripts/bench-drift.ts",
+    "bench:resets": "tsx scripts/bench-resets.ts",
+    "bench:resets:ui": "tsx scripts/reset-render-bench.ts",
+    "bench:what-if": "tsx scripts/bench-what-if.ts",
+    "bench:what-if:ui": "tsx scripts/what-if-render-bench.ts",
+    "evidence": "tsx scripts/evidence.ts",
+    "screenshots": "tsx scripts/screenshots.ts",
+    "bench:ui": "tsx scripts/render-bench.ts"
+  },
+  "dependencies": {
+    "@fontsource-variable/archivo": "^6.0.1",
+    "@fontsource-variable/source-serif-4": "^6.0.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "zustand": "^5.1.1"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.66.1",
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.4.0",
+    "fast-check": "^5.0.1",
+    "tsx": "^4.23.16",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6",
+    "vitest": "^5.1.2"
+  }
+}
