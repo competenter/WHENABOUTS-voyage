@@ -1,0 +1,36 @@
+:root {
+  color-scheme: light dark;
+  --ground: light-dark(#edf1f4, #0d1319);
+  --surface: light-dark(#ffffff, #141b22);
+  --sunk: light-dark(#f5f7f9, #10171d);
+  --ink: light-dark(#13212e, #e8eef3);
+  --ink-2: light-dark(#44566a, #a9b7c4);
+  --ink-3: light-dark(#5a6b7d, #8c9ba9);
+  --line: light-dark(#d5dde4, #2a3641);
+  --edge: light-dark(#7c8c9c, #66778a);
+  --possible: light-dark(#1f62b5, #5c9be8);
+  --possible-fill: light-dark(#c9ddf5, #1e3a5c);
+  --wash: light-dark(#eaf2fb, #16273a);
+  --early: light-dark(#3c8ad9, #9cc7f7);
+  --late: light-dark(#123c78, #4f86cf);
+  --used: light-dark(#123c78, #9cc7f7);
+  --clash: light-dark(#bf1f3f, #f2607a);
+  --clash-fill: light-dark(#fce9ed, #3a1a22);
+  --suppose: light-dark(#a87400, #c99423);
+  --suppose-text: light-dark(#7a5500, #d3a030);
+  --suppose-fill: light-dark(#fbf2dc, #33280f);
+  --shade: rgb(0 0 0 / 14%);
+  --veil: rgb(13 19 25 / 45%);
+
+  --sans: 'Archivo', 'Helvetica Neue', Arial, sans-serif;
+  --serif: 'Source Serif 4', Georgia, 'Times New Roman', serif;
+  --radius: 4px;
+  --pane: 380px;
+  --top: 52px;
+  --bar: 0px;
+}
+:root[data-theme='light'] { color-scheme: light; }
+:root[data-theme='dark'] { color-scheme: dark; }
+@media (min-width: 1600px) { :root { --pane: 420px; } }
+@media (max-width: 1099px) { :root { --bar: 64px; } }
+@media (max-width: 699px) { :root { --top: 56px; } }
