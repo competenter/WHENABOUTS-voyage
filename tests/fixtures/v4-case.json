@@ -1,0 +1,219 @@
+{
+  "format": "whenabouts",
+  "version": 4,
+  "events": [
+    {
+      "id": "e1",
+      "name": "Door opens"
+    },
+    {
+      "id": "e2",
+      "name": "Camera put right"
+    },
+    {
+      "id": "e3",
+      "name": "Van leaves"
+    },
+    {
+      "id": "e4",
+      "name": "Gate shuts"
+    },
+    {
+      "id": "e5",
+      "name": "Cat on the wall"
+    },
+    {
+      "id": "e6",
+      "name": "Camera restarted"
+    },
+    {
+      "id": "e7",
+      "name": "Lights off"
+    }
+  ],
+  "clocks": [
+    {
+      "id": "c1",
+      "name": "Gate camera",
+      "drift": {
+        "seconds": 30,
+        "per": "day"
+      },
+      "resets": [
+        {
+          "id": "r1",
+          "event": "e2",
+          "drift": {
+            "seconds": 30,
+            "per": "day"
+          },
+          "reason": "Put right from the radio pips"
+        },
+        {
+          "id": "r2",
+          "event": "e6"
+        }
+      ]
+    },
+    {
+      "id": "c2",
+      "name": "Server"
+    }
+  ],
+  "statements": [
+    {
+      "id": "s1",
+      "description": "Gate camera before “Camera put right” showed Day 1 09:08 when the true time was Day 1 09:00",
+      "relation": {
+        "kind": "calibration",
+        "clock": "c1",
+        "shown": 548,
+        "early": 0,
+        "late": 1,
+        "min": 540,
+        "max": 540
+      },
+      "enabled": true,
+      "origin": "user"
+    },
+    {
+      "id": "s2",
+      "description": "Camera put right is between Day 3 09:00 and Day 3 17:00",
+      "relation": {
+        "kind": "within",
+        "event": "e2",
+        "min": 3420,
+        "max": 3900
+      },
+      "enabled": true,
+      "origin": "user"
+    },
+    {
+      "id": "s3",
+      "description": "Gate camera after “Camera put right” was between 1 min slow and 1 min fast when it began",
+      "relation": {
+        "kind": "offset",
+        "clock": "c1",
+        "min": -1,
+        "max": 1,
+        "at": "start",
+        "epoch": "r1"
+      },
+      "enabled": true,
+      "origin": "user"
+    },
+    {
+      "id": "s4",
+      "description": "Gate camera before “Camera put right” was 4 min to 12 min fast when it ended",
+      "relation": {
+        "kind": "offset",
+        "clock": "c1",
+        "min": 4,
+        "max": 12,
+        "at": "end"
+      },
+      "enabled": true,
+      "origin": "user"
+    },
+    {
+      "id": "s5",
+      "description": "Gate camera before “Camera put right” showed Day 3 12:00 for Door opens",
+      "relation": {
+        "kind": "reading",
+        "event": "e1",
+        "clock": "c1",
+        "shown": 3600,
+        "early": 0,
+        "late": 1
+      },
+      "enabled": true,
+      "origin": "user"
+    },
+    {
+      "id": "s6",
+      "description": "Gate camera after “Camera put right” showed Day 3 14:00 for Van leaves",
+      "relation": {
+        "kind": "reading",
+        "event": "e3",
+        "clock": "c1",
+        "shown": 3720,
+        "early": 0,
+        "late": 1,
+        "epoch": "r1"
+      },
+      "enabled": true,
+      "origin": "user"
+    },
+    {
+      "id": "s7",
+      "description": "Gate camera after “Camera put right” showed Day 6 10:00 for Gate shuts",
+      "relation": {
+        "kind": "reading",
+        "event": "e4",
+        "clock": "c1",
+        "shown": 7800,
+        "early": 0,
+        "late": 1,
+        "epoch": "r1"
+      },
+      "enabled": true,
+      "origin": "user"
+    },
+    {
+      "id": "s8",
+      "description": "Gate camera showed Day 3 13:00 for Cat on the wall (before or after a reset is not known)",
+      "relation": {
+        "kind": "reading",
+        "event": "e5",
+        "clock": "c1",
+        "shown": 3660,
+        "early": 0,
+        "late": 1,
+        "epoch": null
+      },
+      "enabled": true,
+      "origin": "user"
+    },
+    {
+      "id": "s9",
+      "description": "Gate camera after “Camera restarted” showed Day 1 00:40 for Lights off",
+      "relation": {
+        "kind": "reading",
+        "event": "e7",
+        "clock": "c1",
+        "shown": 40,
+        "early": 0,
+        "late": 1,
+        "epoch": "r2"
+      },
+      "enabled": true,
+      "origin": "user"
+    },
+    {
+      "id": "s10",
+      "description": "Server is 0 min to 2 min fast",
+      "relation": {
+        "kind": "offset",
+        "clock": "c2",
+        "min": 0,
+        "max": 2
+      },
+      "enabled": true,
+      "origin": "user"
+    },
+    {
+      "id": "s11",
+      "description": "Server showed Day 3 14:01 for Van leaves",
+      "relation": {
+        "kind": "reading",
+        "event": "e3",
+        "clock": "c2",
+        "shown": 3721,
+        "early": 0,
+        "late": 1
+      },
+      "enabled": true,
+      "origin": "user"
+    }
+  ]
+}

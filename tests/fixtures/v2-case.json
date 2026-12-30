@@ -1,0 +1,277 @@
+{
+  "format": "whenabouts",
+  "version": 2,
+  "events": [
+    {
+      "id": "e1",
+      "name": "Cat on the line"
+    },
+    {
+      "id": "e2",
+      "name": "Express derails"
+    },
+    {
+      "id": "e3",
+      "name": "Tunnel lights fail"
+    },
+    {
+      "id": "e4",
+      "name": "Glove handed in"
+    },
+    {
+      "id": "e5",
+      "name": "Raffle drawn"
+    },
+    {
+      "id": "e6",
+      "name": "Prize collected"
+    },
+    {
+      "id": "e7",
+      "name": "Urn switched on"
+    },
+    {
+      "id": "e8",
+      "name": "Tea ready"
+    }
+  ],
+  "clocks": [
+    {
+      "id": "c1",
+      "name": "Hall camera"
+    },
+    {
+      "id": "c2",
+      "name": "Signal box"
+    },
+    {
+      "id": "c3",
+      "name": "Ticket machine"
+    },
+    {
+      "id": "c4",
+      "name": "Tea room clock"
+    },
+    {
+      "id": "c5",
+      "name": "Toy stall till"
+    }
+  ],
+  "statements": [
+    {
+      "id": "s1",
+      "description": "The hall camera runs 8 to 12 minutes fast",
+      "relation": {
+        "kind": "offset",
+        "clock": "c1",
+        "min": 8,
+        "max": 12
+      },
+      "enabled": true,
+      "origin": "user"
+    },
+    {
+      "id": "s2",
+      "description": "On the hall camera, the express comes off at 14:14",
+      "relation": {
+        "kind": "reading",
+        "event": "e2",
+        "clock": "c1",
+        "shown": 854,
+        "early": 0,
+        "late": 1
+      },
+      "enabled": true,
+      "origin": "user"
+    },
+    {
+      "id": "s3",
+      "description": "On the hall camera, the tunnel goes dark at 14:41",
+      "relation": {
+        "kind": "reading",
+        "event": "e3",
+        "clock": "c1",
+        "shown": 881,
+        "early": 0,
+        "late": 1
+      },
+      "enabled": true,
+      "origin": "user"
+    },
+    {
+      "id": "s4",
+      "description": "The signal box clock is 2 to 5 minutes slow",
+      "relation": {
+        "kind": "offset",
+        "clock": "c2",
+        "min": -5,
+        "max": -2
+      },
+      "enabled": true,
+      "origin": "user"
+    },
+    {
+      "id": "s5",
+      "description": "The signal box logged the derailment at 14:02",
+      "relation": {
+        "kind": "reading",
+        "event": "e2",
+        "clock": "c2",
+        "shown": 842,
+        "early": 0,
+        "late": 1
+      },
+      "enabled": true,
+      "origin": "user"
+    },
+    {
+      "id": "s6",
+      "description": "The cat was on the line 3 to 6 minutes before the express came off",
+      "relation": {
+        "kind": "between",
+        "reference": "e1",
+        "target": "e2",
+        "min": 3,
+        "max": 6
+      },
+      "enabled": true,
+      "origin": "user"
+    },
+    {
+      "id": "s7",
+      "description": "The toy stall till said 12:10 at noon",
+      "relation": {
+        "kind": "calibration",
+        "clock": "c5",
+        "shown": 730,
+        "early": 0,
+        "late": 1,
+        "min": 720,
+        "max": 720
+      },
+      "enabled": true,
+      "origin": "user"
+    },
+    {
+      "id": "s8",
+      "description": "The same till said 17:25 when the show shut at five",
+      "relation": {
+        "kind": "calibration",
+        "clock": "c5",
+        "shown": 1045,
+        "early": 0,
+        "late": 1,
+        "min": 1020,
+        "max": 1020
+      },
+      "enabled": true,
+      "origin": "user"
+    },
+    {
+      "id": "s9",
+      "description": "The till rang up a repair kit at 14:15, just as the express came off",
+      "relation": {
+        "kind": "reading",
+        "event": "e2",
+        "clock": "c5",
+        "shown": 855,
+        "early": 0,
+        "late": 1
+      },
+      "enabled": true,
+      "origin": "user"
+    },
+    {
+      "id": "s10",
+      "description": "A glove was handed in when the till said 14:50",
+      "relation": {
+        "kind": "reading",
+        "event": "e4",
+        "clock": "c5",
+        "shown": 890,
+        "early": 0,
+        "late": 1
+      },
+      "enabled": true,
+      "origin": "user"
+    },
+    {
+      "id": "s11",
+      "description": "The ticket machine is 1 to 3 minutes fast",
+      "relation": {
+        "kind": "offset",
+        "clock": "c3",
+        "min": 1,
+        "max": 3
+      },
+      "enabled": true,
+      "origin": "user"
+    },
+    {
+      "id": "s12",
+      "description": "The ticket machine printed the winning ticket at 15:31",
+      "relation": {
+        "kind": "reading",
+        "event": "e5",
+        "clock": "c3",
+        "shown": 931,
+        "early": 0,
+        "late": 1
+      },
+      "enabled": true,
+      "origin": "user"
+    },
+    {
+      "id": "s13",
+      "description": "The tea room clock is up to 2 minutes slow",
+      "relation": {
+        "kind": "offset",
+        "clock": "c4",
+        "min": -2,
+        "max": 0
+      },
+      "enabled": true,
+      "origin": "user"
+    },
+    {
+      "id": "s14",
+      "description": "The raffle was drawn at 15:40 by the tea room clock",
+      "relation": {
+        "kind": "reading",
+        "event": "e5",
+        "clock": "c4",
+        "shown": 940,
+        "early": 0,
+        "late": 1
+      },
+      "enabled": true,
+      "origin": "user"
+    },
+    {
+      "id": "s15",
+      "description": "The prize was collected 5 to 10 minutes after the draw",
+      "relation": {
+        "kind": "between",
+        "reference": "e5",
+        "target": "e6",
+        "min": 5,
+        "max": 10
+      },
+      "enabled": true,
+      "origin": "user"
+    },
+    {
+      "id": "s16",
+      "description": "Tea was ready 20 to 25 minutes after the urn went on",
+      "relation": {
+        "kind": "between",
+        "reference": "e7",
+        "target": "e8",
+        "min": 20,
+        "max": 25
+      },
+      "enabled": true,
+      "origin": "user"
+    }
+  ]
+}

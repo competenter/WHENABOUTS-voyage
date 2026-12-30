@@ -1,0 +1,169 @@
+{
+  "format": "whenabouts",
+  "version": 3,
+  "events": [
+    {
+      "id": "e1",
+      "name": "Van at the gate"
+    },
+    {
+      "id": "e2",
+      "name": "Shed door opens"
+    },
+    {
+      "id": "e3",
+      "name": "Tap turned on"
+    },
+    {
+      "id": "e4",
+      "name": "Marrow missed"
+    },
+    {
+      "id": "e5",
+      "name": "Judges arrive"
+    }
+  ],
+  "clocks": [
+    {
+      "id": "c1",
+      "name": "Gate camera",
+      "drift": {
+        "seconds": 30,
+        "per": "day"
+      }
+    },
+    {
+      "id": "c2",
+      "name": "Water meter",
+      "drift": {
+        "seconds": 60,
+        "per": "week"
+      }
+    }
+  ],
+  "statements": [
+    {
+      "id": "s1",
+      "description": "The camera said 09:04 as the radio gave nine o’clock on the first morning",
+      "relation": {
+        "kind": "calibration",
+        "clock": "c1",
+        "shown": 544,
+        "early": 0,
+        "late": 1,
+        "min": 540,
+        "max": 540
+      },
+      "enabled": true,
+      "origin": "user"
+    },
+    {
+      "id": "s2",
+      "description": "On the third day the camera has a van at the gate at 14:21",
+      "relation": {
+        "kind": "reading",
+        "event": "e1",
+        "clock": "c1",
+        "shown": 3741,
+        "early": 0,
+        "late": 1
+      },
+      "enabled": true,
+      "origin": "user"
+    },
+    {
+      "id": "s3",
+      "description": "On the fifth day the camera has the shed door opening at 06:47",
+      "relation": {
+        "kind": "reading",
+        "event": "e2",
+        "clock": "c1",
+        "shown": 6167,
+        "early": 0,
+        "late": 1
+      },
+      "enabled": true,
+      "origin": "user"
+    },
+    {
+      "id": "s4",
+      "description": "The water meter said 08:58 at the same nine o’clock",
+      "relation": {
+        "kind": "calibration",
+        "clock": "c2",
+        "shown": 538,
+        "early": 0,
+        "late": 1,
+        "min": 540,
+        "max": 540
+      },
+      "enabled": true,
+      "origin": "user"
+    },
+    {
+      "id": "s5",
+      "description": "The meter logged the tap at 06:52 on the fifth day",
+      "relation": {
+        "kind": "reading",
+        "event": "e3",
+        "clock": "c2",
+        "shown": 6172,
+        "early": 0,
+        "late": 1
+      },
+      "enabled": true,
+      "origin": "user"
+    },
+    {
+      "id": "s6",
+      "description": "Filling the can takes 9 to 11 minutes from opening the shed to turning on the tap",
+      "relation": {
+        "kind": "between",
+        "reference": "e2",
+        "target": "e3",
+        "min": 9,
+        "max": 11
+      },
+      "enabled": true,
+      "origin": "user"
+    },
+    {
+      "id": "s7",
+      "description": "The marrow was missed 20 to 40 minutes after the shed was opened",
+      "relation": {
+        "kind": "between",
+        "reference": "e2",
+        "target": "e4",
+        "min": 20,
+        "max": 40
+      },
+      "enabled": true,
+      "origin": "user"
+    },
+    {
+      "id": "s8",
+      "description": "The judges came at noon on the eighth day, by the church clock",
+      "relation": {
+        "kind": "at",
+        "event": "e5",
+        "time": 10800
+      },
+      "enabled": true,
+      "origin": "user"
+    },
+    {
+      "id": "s9",
+      "description": "The camera has the judges arriving at 12:06",
+      "relation": {
+        "kind": "reading",
+        "event": "e5",
+        "clock": "c1",
+        "shown": 10806,
+        "early": 0,
+        "late": 1
+      },
+      "enabled": true,
+      "origin": "user"
+    }
+  ]
+}

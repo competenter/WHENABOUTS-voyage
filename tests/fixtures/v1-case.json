@@ -1,0 +1,97 @@
+{
+  "format": "whenabouts",
+  "version": 1,
+  "events": [
+    {
+      "id": "e1",
+      "name": "Gates open"
+    },
+    {
+      "id": "e2",
+      "name": "Drums start"
+    },
+    {
+      "id": "e3",
+      "name": "Fireworks"
+    },
+    {
+      "id": "e4",
+      "name": "Unlinked"
+    }
+  ],
+  "statements": [
+    {
+      "id": "s1",
+      "description": "The gates opened at six",
+      "relation": {
+        "kind": "at",
+        "event": "e1",
+        "time": 1080
+      },
+      "enabled": true,
+      "origin": "user",
+      "typed": true
+    },
+    {
+      "id": "s2",
+      "description": "Drums start is 10 min to 20 min after Gates open",
+      "relation": {
+        "kind": "between",
+        "reference": "e1",
+        "target": "e2",
+        "min": 10,
+        "max": 20
+      },
+      "enabled": true,
+      "origin": "user"
+    },
+    {
+      "id": "s3",
+      "description": "Fireworks much later",
+      "relation": {
+        "kind": "difference",
+        "reference": "e2",
+        "target": "e3",
+        "min": 30,
+        "max": null
+      },
+      "enabled": true,
+      "origin": "user",
+      "typed": true
+    },
+    {
+      "id": "s4",
+      "description": "Drums start is before Fireworks",
+      "relation": {
+        "kind": "before",
+        "first": "e2",
+        "second": "e3"
+      },
+      "enabled": true,
+      "origin": "user"
+    },
+    {
+      "id": "s5",
+      "description": "Fireworks is exactly 3 h 20 min after Gates open",
+      "relation": {
+        "kind": "exactly",
+        "reference": "e1",
+        "target": "e3",
+        "minutes": 200
+      },
+      "enabled": false,
+      "origin": "user"
+    },
+    {
+      "id": "s6",
+      "description": "Set by dragging: Drums start at Day 1 18:15",
+      "relation": {
+        "kind": "at",
+        "event": "e2",
+        "time": 1095
+      },
+      "enabled": true,
+      "origin": "drag"
+    }
+  ]
+}
