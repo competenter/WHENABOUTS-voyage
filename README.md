@@ -1,5 +1,7 @@
 # WHENABOUTS
 
+![](thumbnail.png)
+
 WHENABOUTS is a website that determines possible times based on written descriptions and clock observations. You can use it here: https://competenter.github.io/WHENABOUTS-voyage/.
 
 ## Why
